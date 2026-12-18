@@ -135,17 +135,6 @@ section{padding:80px 0;scroll-margin-top:80px}
 .inp{display:grid;gap:6px;font-size:12px;color:var(--ink3);min-width:0}
 .inp input,.inp select{background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;outline:0;width:100%}
 .inp input:focus{border-color:var(--g)}
-/* unfollowers */
-.drop{display:block;border:2px dashed rgba(255,46,147,.45);border-radius:26px;padding:34px 20px;text-align:center;cursor:pointer;transition:.2s;background:rgba(255,46,147,.04)}
-.drop:hover,.drop.over{background:rgba(255,46,147,.12);border-color:var(--g)}
-.drop .e{font-size:44px}
-.steps{grid-template-columns:repeat(4,1fr)}
-.step{padding:16px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:14px;min-width:0}
-.step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);margin-bottom:10px;box-shadow:0 0 14px var(--g)}
-.tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
-.list{max-height:360px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
-.list a{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.list a:hover{border-color:var(--g)}
 /* calc */
 .rng{display:grid;gap:8px;margin-bottom:18px}
 .rng div{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
@@ -177,7 +166,7 @@ footer img{height:18px;opacity:.85}
 @keyframes sp{to{transform:rotate(360deg)}}
 .confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
-@media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}}
 @media (max-width:760px){
  nav .links{display:none}nav{padding-left:14px}nav .btn{margin-left:auto}
  .hero{grid-template-columns:minmax(0,1fr);padding-top:100px;gap:30px}
@@ -204,7 +193,7 @@ footer img{height:18px;opacity:.85}
 
 <nav>
  <a href="#top"><img src="assets/alden-logo.png" alt="Alden"></a><span class="tag">INSTASCAN</span>
- <div class="links"><a href="#top">Scan</a><a href="#report-wrap">Report</a><a href="#unf">Unfollowers</a><a href="#calc">Growth</a><a href="#alden">Alden</a></div>
+ <div class="links"><a href="#top">Scan</a><a href="#report-wrap">Report</a><a href="#calc">Growth</a><a href="#alden">Alden</a></div>
  <a class="btn" href="#top" data-focus>Scan free →</a>
 </nav>
 
@@ -241,7 +230,7 @@ footer img{height:18px;opacity:.85}
  </div>
 
  <div id="manual" class="panel" hidden>
-  <div class="msg">⚠️ Instagram didn't answer live. Type 4 numbers, get the same plan.</div>
+  <div class="msg" id="manMsg">⚠️ Instagram is busy. Type 4 numbers, get the same plan.</div>
   <form id="manForm" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end">
    <label class="inp">Followers<input id="mF" type="number" min="1" required inputmode="numeric"></label>
    <label class="inp">Posts / week<input id="mP" type="number" min="0" step=".5" required inputmode="decimal"></label>
@@ -296,24 +285,6 @@ footer img{height:18px;opacity:.85}
  </div>
 </section>
 
-<section id="unf" class="wrap">
- <div class="head reveal"><div class="kick">Unfollowers</div><h2>Who doesn't <span class="gl">follow back</span></h2></div>
- <div class="grid steps reveal">
-  <div class="step"><b>1</b>Instagram → Settings → <strong>Accounts Center</strong></div>
-  <div class="step"><b>2</b><strong>Download your information</strong> → Followers & following</div>
-  <div class="step"><b>3</b>Format <strong>JSON</strong> → Download</div>
-  <div class="step"><b>4</b>Drop the ZIP here 👇</div>
- </div>
- <div class="panel reveal" style="margin-top:16px">
-  <label class="drop" id="drop"><input type="file" id="file" accept=".zip,.json" multiple hidden><div class="e">📦</div><b>Drop ZIP or JSON</b><div style="color:var(--ink3);font-size:13px;margin-top:4px">Stays on your phone. Never uploaded.</div></label>
-  <div id="unfOut" hidden>
-   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:18px" id="unfK"></div>
-   <div class="tabs"><button class="chip on" data-t="nb">💔 Don't follow you back</button><button class="chip" data-t="fans">🫶 You don't follow back</button><button class="chip" data-t="mutual">🤝 Mutual</button></div>
-   <div class="field" style="margin-bottom:12px"><span>🔍</span><input id="unfQ" placeholder="Search"><button class="btn ghost" id="csv">CSV ⬇</button></div>
-   <div class="list" id="unfList"></div>
-  </div>
- </div>
-</section>
 
 <section id="calc" class="wrap">
  <div class="head reveal"><div class="kick">Calculator</div><h2>Move a slider. <span class="gl">See 90 days.</span></h2></div>
@@ -354,13 +325,12 @@ footer img{height:18px;opacity:.85}
 
 <footer class="wrap"><img src="assets/alden-logo.png" alt="Alden"><span>Not affiliated with Instagram · Public data only</span><a href="https://thealdenclub.com" target="_blank" rel="noopener" style="color:var(--au)">thealdenclub.com ↗</a></footer>
 
-<div class="tabbar" id="tabbar"><a href="#top" class="on"><span>🔍</span>Scan</a><a href="#report-wrap"><span>📊</span>Report</a><a href="#unf"><span>💔</span>Unfollow</a><a href="#calc"><span>🎯</span>Grow</a><a href="#alden"><span>⭐</span>Alden</a></div>
+<div class="tabbar" id="tabbar"><a href="#top" class="on"><span>🔍</span>Scan</a><a href="#report-wrap"><span>📊</span>Report</a><a href="#report-wrap" style="display:none"></a><a href="#calc"><span>🎯</span>Grow</a><a href="#alden"><span>⭐</span>Alden</a></div>
 
 <!-- Netlify Forms detection (static copies) -->
 <form name="lead" netlify hidden><input name="instagram"><input name="niche"><input name="whatsapp"></form>
 <form name="scan" netlify hidden><input name="instagram"><input name="niche"><input name="followers"><input name="score"></form>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-IN');
@@ -486,20 +456,24 @@ async function scan(e){
  const u=clean($('#handle').value);
  if(!u){$('#handle').focus();$('#handle').placeholder='Paste a link like instagram.com/name';return}
  const go=$('#go');go.disabled=true;go.innerHTML='<span class="spin"></span>';
+ const steps=['Opening Instagram…','Reading posts…','Checking engagement…'];let si=0;const st=setInterval(()=>toast(steps[si++%3],900),950);toast(steps[si++]);
  clearInterval(liveTimer);curUser=u;
  try{
   const r=await fetch('/api/ig?u='+u);const d=await r.json().catch(()=>({error:'blocked'}));
   if(d.error==='not_found'||d.error==='bad_username'){toast('No public account @'+u);return}
   if(d.error)throw 0;
   if(d.private&&!d.posts.length)toast('Private account: only follower stats');
+  if(d.partial){$('#empty').hidden=true;$('#report').hidden=true;$('#manual').hidden=false;$('#manual').dataset.u=u;
+   $('#mF').value=d.followers;$('#manMsg').textContent=`✅ @${u}: ${fmt(d.followers)} followers, ${fmt(d.postsCount)} posts. Add 3 numbers for your full plan.`;
+   $('#manual').scrollIntoView({behavior:'smooth'});return}
   const nk=niche==='auto'?detectNiche(d):niche;
   render(d,metrics(d),nk,'live');
   liveStart=d.followers;
-  liveTimer=setInterval(async()=>{try{const x=await (await fetch('/api/ig?u='+curUser+'&t='+Date.now())).json();if(x.followers){count($('#rLive'),x.followers,900);const df=x.followers-liveStart;$('#rDelta').textContent=(df>=0?'+':'')+df+' since you opened'}}catch{}},60000);
+  liveTimer=setInterval(async()=>{try{const x=await (await fetch('/api/ig?u='+curUser)).json();if(x.followers){count($('#rLive'),x.followers,900);const df=x.followers-liveStart;$('#rDelta').textContent=(df>=0?'+':'')+df+' since you opened'}}catch{}},60000);
  }catch{
   $('#empty').hidden=true;$('#report').hidden=true;$('#manual').hidden=false;$('#manual').dataset.u=u;
-  $('#manual').scrollIntoView({behavior:'smooth'});
- }finally{go.disabled=false;go.textContent='Scan'}
+  $('#manMsg').textContent='⚠️ Instagram is busy. Type 4 numbers, get the same plan.';$('#manual').scrollIntoView({behavior:'smooth'});
+ }finally{clearInterval(st);go.disabled=false;go.textContent='Scan'}
 }
 $('#scanForm').onsubmit=scan;
 $('#manForm').onsubmit=e=>{e.preventDefault();
@@ -514,34 +488,6 @@ $('#demoBtn').onclick=()=>{
  render(p,metrics(p),niche,'demo');
 };
 
-// ---------- unfollowers (Instagram data export, parsed in browser) ----------
-let U={};
-const names=j=>{const arr=Array.isArray(j)?j:(j.relationships_following||j.relationships_followers||Object.values(j).find(Array.isArray)||[]);
- return arr.map(it=>{const s=it.string_list_data?.[0]||{};return it.title||s.value||(s.href||'').split('/').filter(Boolean).pop()}).filter(Boolean).map(x=>x.toLowerCase())};
-async function readFiles(files){
- let fol=[],fing=[];
- const take=(path,txt)=>{let j;try{j=JSON.parse(txt)}catch{return}const nm=path.split('/').pop();
-  if(/^followers(_\d+)?\.json$/.test(nm))fol.push(...names(j));else if(/^following\.json$/.test(nm))fing.push(...names(j))};
- for(const f of files){
-  if(/\.zip$/i.test(f.name)){const z=await JSZip.loadAsync(f);for(const p of Object.keys(z.files))if(/followers(_\d+)?\.json$|following\.json$/.test(p))take(p,await z.files[p].async('string'))}
-  else take(f.name,await f.text());
- }
- if(!fol.length&&!fing.length){toast('No followers/following files found. Pick JSON format.');return}
- const A=new Set(fol),B=new Set(fing);
- U={nb:[...B].filter(x=>!A.has(x)),fans:[...A].filter(x=>!B.has(x)),mutual:[...A].filter(x=>B.has(x))};
- $('#unfK').innerHTML=[['👥',A.size,'Followers'],['➡️',B.size,'Following'],['💔',U.nb.length,"Don't follow back"],['🫶',U.fans.length,'Fans']].map(([e,v,l])=>`<div class="kpi"><div class="e">${e}</div><b>${v.toLocaleString('en-IN')}</b><small>${l}</small></div>`).join('');
- $('#unfOut').hidden=false;showList();
-}
-let tab='nb';
-function showList(){const q=$('#unfQ').value.toLowerCase(),l=(U[tab]||[]).filter(x=>x.includes(q));
- $('#unfList').innerHTML=l.slice(0,1000).map(x=>`<a href="https://instagram.com/${encodeURIComponent(x)}" target="_blank" rel="noopener">@${x.replace(/[<>&"]/g,'')}</a>`).join('')||'<div style="color:var(--ink3)">Nobody here 🎉</div>'}
-$('.tabs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tab=b.dataset.t;$$('.tabs .chip').forEach(c=>c.classList.toggle('on',c===b));showList()};
-$('#unfQ').oninput=showList;
-$('#csv').onclick=()=>{const b=new Blob(['username\n'+(U[tab]||[]).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=tab+'.csv';a.click()};
-$('#file').onchange=e=>readFiles([...e.target.files]);
-const dr=$('#drop');['dragover','dragenter'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.add('over')}));
-['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.remove('over')}));
-dr.addEventListener('drop',e=>readFiles([...e.dataTransfer.files]));
 
 // ---------- calculator ----------
 const fScale=v=>Math.round(10**(2+v/100*4)); // 100 → 1M
@@ -563,14 +509,14 @@ $('#lead').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new 
 setTimeout(()=>{count($('#hScore'),78,1600);ring($('#hRing'),78);bars($('#hBars'),[['Engagement',29,35],['Frequency',20,25],['Reels',13,15],['Profile',8,10],['Active',8,15]])},500);
 const T=['<b>@cafe.bandra</b> score 64 → plan ready','<b>Fitness</b> pages post 5×/week','<b>Reels</b> get 2× the reach of photos','<b>@lyrics.daily</b> best slot Sun 9 PM','<b>Music</b> avg engagement 3.1%','<b>Tip</b> ask a question in every caption'];
 $('#tick').innerHTML=[...T,...T].map(x=>`<span>${x}</span>`).join('');
-function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;border:1px solid var(--g);padding:12px 18px;border-radius:14px;z-index:99;box-shadow:0 0 24px rgba(255,46,147,.5);max-width:90vw';document.body.append(d);setTimeout(()=>d.remove(),3200)}
+function toast(t,ms=3200){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;border:1px solid var(--g);padding:12px 18px;border-radius:14px;z-index:99;box-shadow:0 0 24px rgba(255,46,147,.5);max-width:90vw';document.body.append(d);document.querySelectorAll('.toast').forEach(x=>x.remove());d.className='toast';setTimeout(()=>d.remove(),ms)}
 function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff2e93','#a64bff','#ffc23d','#fff'][i%4];c.style.animationDuration=1.6+Math.random()*1.6+'s';document.body.append(c);setTimeout(()=>c.remove(),3400)}}
 document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${r.width}px;height:${r.width}px;left:${e.clientX-r.left-r.width/2}px;top:${e.clientY-r.top-r.width/2}px`;b.append(s);setTimeout(()=>s.remove(),600)});
 $$('[data-focus]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#handle').focus(),400)));
 if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{$('#spot').style.left=e.clientX+'px';$('#spot').style.top=e.clientY+'px'});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 $$('.reveal').forEach(r=>io.observe(r));
-const secs=['top','report-wrap','unf','calc','alden'];
+const secs=['top','report-wrap','calc','alden'];
 addEventListener('scroll',()=>{let cur='top';secs.forEach(id=>{if($('#'+id).getBoundingClientRect().top<innerHeight*.4)cur=id});$$('#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
 </script>
 </body>
