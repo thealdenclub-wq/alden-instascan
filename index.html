@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alden InstaScan · Free Instagram Analytics & Growth Plan</title>
+<meta name="description" content="Paste your Instagram link. Get free analytics, engagement rate, live followers, 90-day targets and a growth plan for your niche.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{--g:#ff2e93;--g2:#ff7ac2;--g3:#a64bff;--au:#ffc23d;--au2:#ffe08a;--ink:#f6f6f7;--ink2:rgba(246,246,247,.7);--ink3:rgba(246,246,247,.45);--line:rgba(255,255,255,.12);--glass:rgba(18,14,22,.62)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#000;color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg:before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45}
+.glow.a{width:620px;height:620px;background:var(--g);top:-260px;left:-160px}
+.glow.b{width:520px;height:520px;background:var(--g3);top:120px;right:-220px;opacity:.32}
+#spot{position:fixed;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(255,46,147,.13),transparent 65%);pointer-events:none;z-index:-1;transform:translate(-50%,-50%);left:-999px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.kick{font-family:Michroma,sans-serif;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--g2)}
+h1,h2{font-weight:900;letter-spacing:-.045em;line-height:.95}
+h1{font-size:clamp(46px,8.4vw,104px)}
+h2{font-size:clamp(34px,5.4vw,64px);margin:12px 0 10px}
+.gl{color:var(--g);text-shadow:0 0 18px rgba(255,46,147,.7),0 0 46px rgba(255,46,147,.45)}
+.gl.au{color:var(--au);text-shadow:0 0 18px rgba(255,194,61,.6),0 0 46px rgba(255,194,61,.35)}
+.lead{color:var(--ink2);font-size:17px;max-width:520px}
+.panel{background:var(--glass);border:1px solid rgba(255,46,147,.28);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 80px -30px rgba(0,0,0,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:24px;min-width:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border:0;border-radius:999px;cursor:pointer;font-weight:800;background:linear-gradient(135deg,var(--g),var(--g3));color:#fff;box-shadow:0 0 26px rgba(255,46,147,.55);transition:transform .15s,box-shadow .2s;position:relative;overflow:hidden;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 40px rgba(255,46,147,.8)}
+.btn.ghost{background:rgba(255,255,255,.06);box-shadow:none;border:1px solid var(--line)}
+.btn.au{background:linear-gradient(135deg,var(--au),#ff8a00);color:#1a1000;box-shadow:0 0 26px rgba(255,194,61,.5)}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+/* nav */
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1140px,calc(100% - 24px));display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;border-radius:999px;background:rgba(10,8,12,.6);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+nav img{height:20px;display:block}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--ink2)}
+nav .links a:hover{color:#fff}
+nav .btn{min-height:42px;padding:0 20px;font-size:14px}
+.tag{font-family:Michroma;font-size:9px;letter-spacing:.2em;padding:4px 8px;border-radius:99px;border:1px solid rgba(255,46,147,.5);color:var(--g2)}
+/* hero */
+.hero{padding:130px 0 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero>*{min-width:0}
+.hero h1{margin:18px 0 16px}
+.scan{margin-top:26px;padding:16px;border-radius:26px}
+.field{display:flex;gap:10px;align-items:center;background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px}
+.field:focus-within{border-color:var(--g);box-shadow:0 0 0 4px rgba(255,46,147,.15)}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:16px;padding:10px 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;cursor:pointer;transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--g2)}
+.chip.on{background:rgba(255,46,147,.18);border-color:var(--g);color:#fff;box-shadow:0 0 16px rgba(255,46,147,.35)}
+.mini{display:flex;gap:14px;align-items:center;margin-top:14px;font-size:13px;color:var(--ink3);flex-wrap:wrap}
+.mini button{background:none;border:0;color:var(--g2);cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.phone{position:relative;max-width:360px;margin:0 auto;border-radius:40px;padding:22px 18px;border:1px solid rgba(255,46,147,.35);background:linear-gradient(180deg,rgba(30,10,24,.9),rgba(8,6,10,.95));box-shadow:0 0 80px -10px rgba(255,46,147,.5)}
+.ring{position:relative;width:150px;height:150px;margin:6px auto 12px}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;font-weight:900}
+.ring small{position:absolute;left:0;bottom:30px;width:100%;text-align:center;font-size:10px;color:var(--ink3);font-family:Michroma;letter-spacing:.2em}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:86px 1fr 34px;gap:8px;align-items:center;font-size:12px;color:var(--ink2)}
+.bar i{height:8px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;display:block}
+.bar i em{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--g3),var(--g));box-shadow:0 0 10px var(--g);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar span{text-align:right;font-weight:700;color:#fff}
+/* ticker */
+.ticker{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:10px 0 0;min-width:0;mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.ticker div{display:flex;gap:40px;width:max-content;animation:tk 38s linear infinite;font-size:14px;color:var(--ink2)}
+.ticker b{color:var(--g2)}
+@keyframes tk{to{transform:translateX(-50%)}}
+section{padding:80px 0;scroll-margin-top:80px}
+.head{margin-bottom:30px}
+/* report */
+#report[hidden],#manual[hidden]{display:none}
+.prof{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.av{width:84px;height:84px;border-radius:50%;padding:3px;background:conic-gradient(var(--g),var(--g3),var(--au),var(--g));flex:none}
+.av div,.av img{width:100%;height:100%;border-radius:50%;background:#111;display:grid;place-items:center;font-size:34px;font-weight:900;object-fit:cover;border:3px solid #000}
+.prof h3{font-size:26px;font-weight:900;letter-spacing:-.03em}
+.prof p{color:var(--ink2);font-size:14px;max-width:520px;white-space:pre-line}
+.live{margin-left:auto;text-align:right}
+.live .n{font-size:clamp(38px,6vw,58px);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 10px #ff3b3b;animation:pl 1.2s infinite;margin-right:6px}
+@keyframes pl{50%{opacity:.25}}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(6,1fr);margin-top:18px}
+.kpi{padding:18px;border-radius:22px;background:rgba(255,255,255,.035);border:1px solid var(--line);min-width:0;transition:transform .2s}
+.kpi:hover{transform:translateY(-3px);border-color:rgba(255,46,147,.5)}
+.kpi .e{font-size:22px}
+.kpi b{display:block;font-size:26px;font-weight:900;letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.kpi small{font-size:12px;color:var(--ink3)}
+.two{grid-template-columns:1fr 1.4fr;margin-top:16px}
+.three{grid-template-columns:repeat(3,1fr)}
+.lab{font-family:Michroma;font-size:10px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase;margin-bottom:14px}
+.bench{position:relative;height:16px;border-radius:9px;background:linear-gradient(90deg,#ff3b3b55,#ffc23d55,#2bff8855);margin:34px 0 26px}
+.bench .you,.bench .avg{position:absolute;top:-6px;width:4px;height:28px;border-radius:3px;transform:translateX(-50%);transition:left 1s}
+.bench .you{background:#fff;box-shadow:0 0 12px #fff}
+.bench .avg{background:var(--au)}
+.bench .you:after,.bench .avg:after{position:absolute;left:50%;transform:translateX(-50%);font-size:11px;font-weight:800;white-space:nowrap}
+.bench .you:after{content:attr(data-l);top:-20px}
+.bench .avg:after{content:attr(data-l);bottom:-20px;color:var(--au)}
+.chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:10px}
+.chart a{flex:1;min-width:0;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--g),rgba(166,75,255,.35));height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);position:relative}
+.chart a.v{background:linear-gradient(180deg,var(--g2),rgba(255,46,147,.25))}
+.chart a.top{background:linear-gradient(180deg,var(--au),rgba(255,194,61,.3));box-shadow:0 0 18px rgba(255,194,61,.6)}
+.chart a:hover:after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:4px 8px;border-radius:8px;font-size:11px;white-space:nowrap;margin-bottom:6px;z-index:2}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--ink3);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tg{padding:20px;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.03);text-align:center;min-width:0}
+.tg .d{font-family:Michroma;font-size:10px;letter-spacing:.2em;color:var(--ink3)}
+.tg b{display:block;font-size:34px;font-weight:900;letter-spacing:-.04em;margin:8px 0 2px}
+.tg .al{color:var(--au);font-weight:800;font-size:15px}
+.tg small{color:var(--ink3);font-size:12px}
+.fix{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:15px}
+.fix .e{font-size:22px;flex:none}
+.fix.ok{border-color:rgba(43,255,136,.3)}
+.fix.bad{border-color:rgba(255,59,59,.35)}
+.plan{padding:20px;border-radius:24px;min-width:0;border:1px solid rgba(255,46,147,.25);background:linear-gradient(160deg,rgba(255,46,147,.12),rgba(0,0,0,.2))}
+.plan .e{font-size:30px}
+.plan h4{font-size:18px;font-weight:900;margin:8px 0 10px}
+.plan li{list-style:none;padding:7px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.plan li:first-child{border:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;padding:6px 10px;border-radius:99px;background:rgba(255,46,147,.14);color:var(--g2);cursor:pointer}
+.when{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.when span{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:700;font-size:14px}
+.demo{font-family:Michroma;font-size:9px;letter-spacing:.2em;color:#111;background:var(--au);padding:4px 8px;border-radius:6px;margin-left:8px;vertical-align:middle}
+.msg{padding:14px 18px;border-radius:18px;border:1px solid rgba(255,194,61,.4);background:rgba(255,194,61,.08);margin-bottom:16px;font-size:15px}
+.inp{display:grid;gap:6px;font-size:12px;color:var(--ink3);min-width:0}
+.inp input,.inp select{background:rgba(0,0,0,.5);border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;outline:0;width:100%}
+.inp input:focus{border-color:var(--g)}
+/* unfollowers */
+.drop{display:block;border:2px dashed rgba(255,46,147,.45);border-radius:26px;padding:34px 20px;text-align:center;cursor:pointer;transition:.2s;background:rgba(255,46,147,.04)}
+.drop:hover,.drop.over{background:rgba(255,46,147,.12);border-color:var(--g)}
+.drop .e{font-size:44px}
+.steps{grid-template-columns:repeat(4,1fr)}
+.step{padding:16px;border-radius:20px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:14px;min-width:0}
+.step b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--g);margin-bottom:10px;box-shadow:0 0 14px var(--g)}
+.tabs{display:flex;gap:8px;margin:18px 0 12px;flex-wrap:wrap}
+.list{max-height:360px;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.list a{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list a:hover{border-color:var(--g)}
+/* calc */
+.rng{display:grid;gap:8px;margin-bottom:18px}
+.rng div{display:flex;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.rng b{color:#fff;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--g) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 0 14px var(--g);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 14px var(--g)}
+.big{font-size:clamp(42px,7vw,76px);font-weight:900;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vs>div{padding:20px;border-radius:22px;border:1px solid var(--line);background:rgba(255,255,255,.03);min-width:0}
+.vs>div.al{border-color:rgba(255,194,61,.45);background:rgba(255,194,61,.07)}
+/* alden zone */
+.zone{border:1px solid rgba(255,194,61,.35);border-radius:36px;padding:40px;background:radial-gradient(ellipse at top right,rgba(255,194,61,.16),transparent 60%),rgba(14,11,6,.7);position:relative;overflow:hidden}
+.zone .kick{color:var(--au)}
+.badge{display:inline-block;font-family:Michroma;font-size:10px;letter-spacing:.2em;padding:6px 12px;border-radius:99px;background:var(--au);color:#1a1000;margin-bottom:12px}
+.svc{padding:20px;border-radius:22px;border:1px solid rgba(255,194,61,.25);background:rgba(255,194,61,.05);min-width:0}
+.svc .e{font-size:30px}
+.svc b{display:block;font-size:18px;margin:8px 0 4px}
+.svc small{color:var(--ink3)}
+.zone .inp input:focus,.zone .inp select:focus{border-color:var(--au)}
+.ok-state{text-align:center;padding:20px}
+.ok-state .e{font-size:54px}
+footer{padding:40px 0 120px;border-top:1px solid var(--line);color:var(--ink3);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer img{height:18px;opacity:.85}
+.tabbar{display:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+.spin{width:18px;height:18px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.confetti{position:fixed;top:-10px;width:9px;height:14px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media (max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+ nav .links{display:none}nav{padding-left:14px}nav .btn{margin-left:auto}
+ .hero{grid-template-columns:minmax(0,1fr);padding-top:100px;gap:30px}
+ .three{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+ .three>*{scroll-snap-align:start}
+ .three::-webkit-scrollbar{display:none}
+ .kpis{grid-template-columns:1fr 1fr}
+ .live{margin-left:0;text-align:left;width:100%}
+ .zone{padding:24px 18px;border-radius:28px}
+ .vs{grid-template-columns:1fr}
+ .field .btn{padding:0 18px}
+ section{padding:56px 0}
+ .tabbar{display:flex;position:fixed;bottom:10px;left:10px;right:10px;z-index:60;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));border-radius:24px;background:rgba(10,8,12,.82);border:1px solid var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+ .tabbar a{display:grid;place-items:center;gap:2px;font-size:10px;color:var(--ink3);min-width:56px;padding:4px}
+ .tabbar a span{font-size:20px}
+ .tabbar a.on{color:var(--g2)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="glow a"></div><div class="glow b"></div></div>
+<div id="spot"></div>
+
+<nav>
+ <a href="#top"><img src="assets/alden-logo.png" alt="Alden"></a><span class="tag">INSTASCAN</span>
+ <div class="links"><a href="#top">Scan</a><a href="#report-wrap">Report</a><a href="#unf">Unfollowers</a><a href="#calc">Growth</a><a href="#alden">Alden</a></div>
+ <a class="btn" href="#top" data-focus>Scan free →</a>
+</nav>
+
+<main id="top" class="wrap">
+ <div class="hero">
+  <div class="reveal">
+   <div class="kick">Free · Instagram analytics</div>
+   <h1>Paste.<br><span class="gl">Scan.</span> Grow.</h1>
+   <p class="lead">Your stats, your score, your 90-day target.</p>
+   <form class="panel scan" id="scanForm">
+    <div class="field"><span>📸</span><input id="handle" placeholder="instagram.com/yourname or @yourname" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Instagram link"><button class="btn" id="go">Scan</button></div>
+    <div class="chips" id="niches" aria-label="Pick your niche"></div>
+    <div class="mini"><span>🔒 No login. Public data only.</span><button type="button" id="demoBtn">Try a demo</button></div>
+   </form>
+  </div>
+  <div class="phone reveal" aria-hidden="true">
+   <div class="kick" style="text-align:center">Growth score <span class="demo">DEMO</span></div>
+   <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="64" stroke="rgba(255,255,255,.08)" stroke-width="12" fill="none"/><circle id="hRing" cx="75" cy="75" r="64" stroke="url(#gr)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402" style="transition:stroke-dashoffset 1.4s"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#a64bff"/><stop offset="1" stop-color="#ff2e93"/></linearGradient></defs></svg><b id="hScore">0</b><small>/ 100</small></div>
+   <div class="bars" id="hBars"></div>
+  </div>
+ </div>
+ <div class="ticker"><div id="tick"></div></div>
+</main>
+
+<section id="report-wrap" class="wrap">
+ <div id="empty" class="head reveal" style="text-align:center">
+  <div class="kick">Your report</div>
+  <h2>Scan to <span class="gl">unlock</span></h2>
+  <div class="grid three" style="margin-top:26px;text-align:left">
+   <div class="plan"><div class="e">📊</div><h4>Real stats</h4><ul><li>Followers, live</li><li>Engagement rate</li><li>Posts per week</li></ul></div>
+   <div class="plan"><div class="e">🎯</div><h4>Your target</h4><ul><li>30 / 60 / 90 days</li><li>vs your niche</li><li>Best time to post</li></ul></div>
+   <div class="plan"><div class="e">🚀</div><h4>What to do</h4><ul><li>Fix list</li><li>Content ideas</li><li>Hashtags</li></ul></div>
+  </div>
+ </div>
+
+ <div id="manual" class="panel" hidden>
+  <div class="msg">⚠️ Instagram didn't answer live. Type 4 numbers, get the same plan.</div>
+  <form id="manForm" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-items:end">
+   <label class="inp">Followers<input id="mF" type="number" min="1" required inputmode="numeric"></label>
+   <label class="inp">Posts / week<input id="mP" type="number" min="0" step=".5" required inputmode="decimal"></label>
+   <label class="inp">Avg likes<input id="mL" type="number" min="0" required inputmode="numeric"></label>
+   <label class="inp">Avg comments<input id="mC" type="number" min="0" required inputmode="numeric"></label>
+   <button class="btn">Get my plan</button>
+  </form>
+ </div>
+
+ <div id="report" hidden>
+  <div class="panel reveal">
+   <div class="prof">
+    <div class="av" id="rAv"></div>
+    <div style="min-width:0;flex:1">
+     <h3 id="rName"></h3>
+     <div style="color:var(--g2);font-weight:700;margin:2px 0 6px" id="rUser"></div>
+     <p id="rBio"></p>
+    </div>
+    <div class="live">
+     <div class="kick" id="rLiveLab"><span class="dot"></span>Live followers</div>
+     <div class="n" id="rLive">0</div>
+     <small style="color:var(--ink3)" id="rDelta"></small>
+    </div>
+   </div>
+   <div class="grid kpis" id="rKpis"></div>
+  </div>
+
+  <div class="grid two">
+   <div class="panel reveal" style="text-align:center">
+    <div class="lab">Growth score</div>
+    <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="64" stroke="rgba(255,255,255,.08)" stroke-width="12" fill="none"/><circle id="rRing" cx="75" cy="75" r="64" stroke="url(#gr)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="402" stroke-dashoffset="402" style="transition:stroke-dashoffset 1.4s"/></svg><b id="rScore">0</b><small>/ 100</small></div>
+    <div class="bars" id="rBars" style="text-align:left"></div>
+   </div>
+   <div class="panel reveal">
+    <div class="lab">Engagement vs your size</div>
+    <div class="bench"><div class="avg" id="bAvg"></div><div class="you" id="bYou"></div></div>
+    <div class="lab" style="margin-top:6px">Last posts · likes</div>
+    <div class="chart" id="rChart"></div>
+    <div class="legend"><span><i style="background:var(--g3)"></i>Photo</span><span><i style="background:var(--g2)"></i>Reel</span><span><i style="background:var(--au)"></i>Best</span></div>
+    <div class="when" id="rWhen"></div>
+   </div>
+  </div>
+
+  <div class="head reveal" style="margin-top:60px"><div class="kick">Your target</div><h2>Where you'll <span class="gl">be</span></h2></div>
+  <div class="grid three reveal" id="rTargets"></div>
+
+  <div class="head reveal" style="margin-top:60px"><div class="kick">Fix first</div><h2>Your <span class="gl">to-do</span></h2></div>
+  <div class="grid reveal" id="rFix" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"></div>
+
+  <div class="head reveal" style="margin-top:60px"><div class="kick" id="rNicheK">Niche plan</div><h2>Post <span class="gl">this</span></h2></div>
+  <div class="grid three reveal" id="rPlan"></div>
+ </div>
+</section>
+
+<section id="unf" class="wrap">
+ <div class="head reveal"><div class="kick">Unfollowers</div><h2>Who doesn't <span class="gl">follow back</span></h2></div>
+ <div class="grid steps reveal">
+  <div class="step"><b>1</b>Instagram → Settings → <strong>Accounts Center</strong></div>
+  <div class="step"><b>2</b><strong>Download your information</strong> → Followers & following</div>
+  <div class="step"><b>3</b>Format <strong>JSON</strong> → Download</div>
+  <div class="step"><b>4</b>Drop the ZIP here 👇</div>
+ </div>
+ <div class="panel reveal" style="margin-top:16px">
+  <label class="drop" id="drop"><input type="file" id="file" accept=".zip,.json" multiple hidden><div class="e">📦</div><b>Drop ZIP or JSON</b><div style="color:var(--ink3);font-size:13px;margin-top:4px">Stays on your phone. Never uploaded.</div></label>
+  <div id="unfOut" hidden>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:18px" id="unfK"></div>
+   <div class="tabs"><button class="chip on" data-t="nb">💔 Don't follow you back</button><button class="chip" data-t="fans">🫶 You don't follow back</button><button class="chip" data-t="mutual">🤝 Mutual</button></div>
+   <div class="field" style="margin-bottom:12px"><span>🔍</span><input id="unfQ" placeholder="Search"><button class="btn ghost" id="csv">CSV ⬇</button></div>
+   <div class="list" id="unfList"></div>
+  </div>
+ </div>
+</section>
+
+<section id="calc" class="wrap">
+ <div class="head reveal"><div class="kick">Calculator</div><h2>Move a slider. <span class="gl">See 90 days.</span></h2></div>
+ <div class="grid two reveal">
+  <div class="panel">
+   <div class="rng"><div>Followers<b id="cFv"></b></div><input type="range" id="cF" min="0" max="100" value="45"></div>
+   <div class="rng"><div>Posts / week<b id="cPv"></b></div><input type="range" id="cP" min="0" max="14" value="3"></div>
+   <div class="rng"><div>Engagement %<b id="cEv"></b></div><input type="range" id="cE" min="2" max="100" value="25"></div>
+  </div>
+  <div class="vs">
+   <div><div class="lab">Alone · 90 days</div><div class="big" id="cA">0</div><small style="color:var(--ink3)" id="cAd"></small></div>
+   <div class="al"><div class="lab" style="color:var(--au)">With Alden · 90 days</div><div class="big gl au" id="cB">0</div><small style="color:var(--ink3)" id="cBd"></small></div>
+  </div>
+ </div>
+ <p style="color:var(--ink3);font-size:12px;margin-top:10px">Estimate, not a promise.</p>
+</section>
+
+<section id="alden" class="wrap">
+ <div class="zone reveal">
+  <span class="badge">FOR CREATORS & BRANDS</span>
+  <div class="kick">Done for you</div>
+  <h2>Let Alden <span class="gl au">grow it.</span></h2>
+  <div class="grid three" style="margin:24px 0">
+   <div class="svc"><div class="e">🎬</div><b>Reels made</b><small>Edits, hooks, captions</small></div>
+   <div class="svc"><div class="e">🤝</div><b>Collabs</b><small>Pages & creators in your niche</small></div>
+   <div class="svc"><div class="e">📈</div><b>Monthly report</b><small>Score up, every month</small></div>
+  </div>
+  <form id="lead" name="lead" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end">
+   <input type="hidden" name="form-name" value="lead">
+   <label class="inp">Instagram<input name="instagram" id="lIg" required placeholder="@yourname"></label>
+   <label class="inp">Niche<select name="niche" id="lNiche"></select></label>
+   <label class="inp">WhatsApp<input name="whatsapp" type="tel" required placeholder="+91" inputmode="tel"></label>
+   <button class="btn au">Grow my page →</button>
+  </form>
+  <div id="leadOk" class="ok-state" hidden><div class="e">✅</div><h3 style="font-size:28px;font-weight:900">Got it.</h3><p style="color:var(--ink2)">Team Alden will WhatsApp you.</p></div>
+ </div>
+</section>
+
+<footer class="wrap"><img src="assets/alden-logo.png" alt="Alden"><span>Not affiliated with Instagram · Public data only</span><a href="https://thealdenclub.com" target="_blank" rel="noopener" style="color:var(--au)">thealdenclub.com ↗</a></footer>
+
+<div class="tabbar" id="tabbar"><a href="#top" class="on"><span>🔍</span>Scan</a><a href="#report-wrap"><span>📊</span>Report</a><a href="#unf"><span>💔</span>Unfollow</a><a href="#calc"><span>🎯</span>Grow</a><a href="#alden"><span>⭐</span>Alden</a></div>
+
+<!-- Netlify Forms detection (static copies) -->
+<form name="lead" netlify hidden><input name="instagram"><input name="niche"><input name="whatsapp"></form>
+<form name="scan" netlify hidden><input name="instagram"><input name="niche"><input name="followers"><input name="score"></form>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString('en-IN');
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+// niche playbooks: e=emoji, k=keywords for auto-detect, p=pillars, h=hooks, t=hashtags, w=best slots
+const N={
+ auto:{n:'Auto-detect',e:'✨'},
+ music:{n:'Music',e:'🎵',k:['music','singer','composer','song','producer','rapper','artist','spotify','album','vocal','studio','dj'],p:['Studio BTS reel','15s hook of a new song','Cover / jam with a trend audio'],h:['"I made this beat in 60 seconds"','"Song I wrote at 3 AM…"','"Rate this hook 1–10"'],t:['#newmusic','#singersongwriter','#indianmusic','#bollywoodmusic','#musicproducer','#originalsong'],w:['Fri 8 PM','Sat 7 PM','Sun 9 PM']},
+ lyrics:{n:'Lyrics & edits',e:'✍️',k:['lyrics','edit','edits','status','fanpage','fan page','aesthetic','quotes','shayari'],p:['Lyric reel on trending song','Sad / love edit series','"Part 2" series'],h:['"Song that hits at 2 AM"','"Tag the one this reminds you of"','"Wait for the drop"'],t:['#lyrics','#lyricsvideo','#songlyrics','#hindisongs','#aestheticedits','#statusvideo'],w:['Daily 10 PM','Sun 9 PM','Wed 11 PM']},
+ food:{n:'Food & cafe',e:'🍔',k:['food','cafe','restaurant','chef','recipe','foodie','bakery','kitchen','eats','dine','coffee'],p:['Dish close-up + sizzle','"Rating every item" reel','Chef / owner face reel'],h:['"₹199 for THIS?"','"Mumbai\'s most underrated…"','"Watch till the cheese pull"'],t:['#mumbaifood','#foodie','#cafesofmumbai','#foodreels','#streetfood','#mumbaifoodie'],w:['Fri 12 PM','Sat 7 PM','Sun 1 PM']},
+ fashion:{n:'Fashion',e:'👗',k:['fashion','style','outfit','ootd','stylist','wear','clothing','boutique','model'],p:['Outfit transition reel','"1 item, 3 looks"','Try-on haul'],h:['"Under ₹1000 outfits"','"What I\'d wear to…"','"Rate this fit"'],t:['#ootd','#fashionreels','#indianfashion','#styleinspo','#outfitideas','#fashionblogger'],w:['Tue 7 PM','Thu 8 PM','Sun 11 AM']},
+ fitness:{n:'Fitness',e:'💪',k:['fitness','gym','coach','workout','trainer','yoga','health','muscle','fit'],p:['Exercise form tips','Transformation story','"What I eat in a day"'],h:['"Stop doing this at the gym"','"30-day result"','"Do this 5 min a day"'],t:['#fitness','#gymreels','#workout','#fitnessmotivation','#homeworkout','#fitindia'],w:['Mon 6 AM','Wed 7 PM','Sat 8 AM']},
+ comedy:{n:'Comedy',e:'😂',k:['comedy','funny','meme','memes','comedian','skit','prank','standup'],p:['Relatable skit','POV series','Duet / reply to trends'],h:['"POV: your mom when…"','"Every Indian wedding…"','"Tag that one friend"'],t:['#comedy','#funnyreels','#memes','#relatable','#indiancomedy','#pov'],w:['Daily 9 PM','Sat 8 PM','Sun 8 PM']},
+ tech:{n:'Tech',e:'💻',k:['tech','ai','developer','coding','gadget','software','startup','app','review'],p:['Tool / AI tip in 30s','Gadget review','"Build with me"'],h:['"This AI tool is illegal-level good"','"Delete this app now"','"3 sites you didn\'t know"'],t:['#tech','#ai','#techtips','#gadgets','#coding','#aitools'],w:['Tue 1 PM','Thu 7 PM','Sat 11 AM']},
+ travel:{n:'Travel',e:'✈️',k:['travel','trip','wanderlust','explore','travel blogger','tour','hotel','backpack'],p:['Cinematic place reel','"Trip under ₹X" guide','Hidden spots carousel'],h:['"India has THIS?"','"3 days, ₹5000"','"Save this for your next trip"'],t:['#travel','#incredibleindia','#travelreels','#wanderlust','#indiatravel','#travelgram'],w:['Thu 7 PM','Sat 10 AM','Sun 6 PM']},
+ business:{n:'Business',e:'💼',k:['business','entrepreneur','marketing','founder','ceo','brand','agency','finance','money','invest'],p:['Founder lesson talking-head','Case study carousel','Behind the business'],h:['"How we got 100 clients"','"Mistake that cost me ₹1L"','"Steal this strategy"'],t:['#entrepreneur','#business','#marketing','#startupindia','#smallbusiness','#branding'],w:['Tue 9 AM','Wed 12 PM','Thu 6 PM']},
+ beauty:{n:'Beauty',e:'💄',k:['beauty','makeup','skincare','salon','hair','nails','mua','glow'],p:['Before / after','Product test','Get ready with me'],h:['"₹300 dupe of ₹3000"','"Do this before bed"','"Wait for the after"'],t:['#makeup','#skincare','#beautyreels','#grwm','#makeuptutorial','#indianbeauty'],w:['Wed 8 PM','Fri 7 PM','Sun 12 PM']},
+ gaming:{n:'Gaming',e:'🎮',k:['gaming','gamer','bgmi','esports','stream','gameplay','pubg','valorant'],p:['Clutch clip','Tips & settings','Funny fails'],h:['"1v4 clutch"','"Best sensitivity settings"','"Don\'t make this mistake"'],t:['#gaming','#bgmi','#gamer','#esports','#gamingclips','#indiangamer'],w:['Daily 9 PM','Sat 4 PM','Sun 4 PM']},
+ education:{n:'Education',e:'📚',k:['education','teacher','study','learn','tutor','exam','upsc','students','tips','course'],p:['1 concept in 30s','Myth vs fact','Study hacks'],h:['"You were taught this wrong"','"Save before exams"','"Explained in 30 seconds"'],t:['#education','#studytips','#learnoninstagram','#upsc','#students','#knowledge'],w:['Mon 7 PM','Wed 7 PM','Sun 10 AM']}
+};
+let niche='auto';
+$('#niches').innerHTML=Object.entries(N).map(([k,v])=>`<button type="button" class="chip${k==='auto'?' on':''}" data-n="${k}">${v.e} ${v.n}</button>`).join('');
+$('#lNiche').innerHTML=Object.entries(N).filter(([k])=>k!=='auto').map(([k,v])=>`<option value="${k}">${v.e} ${v.n}</option>`).join('');
+$('#niches').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;$$('#niches .chip').forEach(c=>c.classList.toggle('on',c===b));niche=b.dataset.n};
+
+function detectNiche(p){
+ const txt=(p.bio+' '+p.category+' '+p.name+' '+(p.posts||[]).map(x=>x.cap).join(' ')).toLowerCase();
+ let best='business',bs=0;
+ for(const[k,v]of Object.entries(N)){if(!v.k)continue;const s=v.k.reduce((a,w)=>a+(txt.split(w).length-1),0);if(s>bs){bs=s;best=k}}
+ return best;
+}
+
+// ---------- analysis ----------
+const bench=f=>f<1e4?4:f<1e5?2.5:f<1e6?1.6:1;
+const growth=(er,f,pw)=>{const r=Math.min(er/bench(f),2),q=Math.min(pw/4,1.5);const g=Math.min(Math.max(.015+.02*r*q,.01),.12);return{g,ga:Math.min(g*1.8+.02,.2)}};
+
+function metrics(p){
+ const ps=[...p.posts].sort((a,b)=>a.t-b.t), n=ps.length, f=Math.max(p.followers,1);
+ const avg=k=>n?ps.reduce((a,x)=>a+x[k],0)/n:0;
+ const vids=ps.filter(x=>x.video), now=Date.now()/1e3;
+ const span=n>1?(ps[n-1].t-ps[0].t)/604800:0;
+ const gaps=ps.slice(1).map((x,i)=>x.t-ps[i].t), gm=gaps.length?gaps.reduce((a,b)=>a+b,0)/gaps.length:0;
+ const cv=gaps.length>1&&gm?Math.sqrt(gaps.reduce((a,b)=>a+(b-gm)**2,0)/gaps.length)/gm:1;
+ const top=[...ps].sort((a,b)=>b.likes-a.likes).slice(0,3);
+ return{f,following:p.following,avgL:avg('likes'),avgC:avg('comments'),avgV:vids.length?vids.reduce((a,x)=>a+x.views,0)/vids.length:0,
+  pw:span>0?(n-1)/span:n?1:0,rs:n?vids.length/n:0,last:n?(now-ps[n-1].t)/86400:99,cv,
+  bio:!!p.bio,link:!!p.link,biz:p.business,posts:ps,top};
+}
+
+function analyze(m){
+ const er=(m.avgL+m.avgC)/m.f*100, b=bench(m.f);
+ const parts=[
+  ['Engagement',Math.min(er/b,1.5)/1.5*35,35],
+  ['Frequency',Math.min(m.pw/5,1)*25,25],
+  ['Reels',m.rs==null?7:Math.min(m.rs/.6,1)*15,15],
+  ['Profile',m.bio==null?5:(m.bio?4:0)+(m.link?3:0)+(m.biz?3:0),10],
+  ['Active',m.last==null?8:m.last<=3?15:m.last<=7?10:m.last<=14?5:0,15]];
+ const score=Math.round(parts.reduce((a,x)=>a+x[1],0));
+ const {g,ga}=growth(er,m.f,m.pw);
+ const fix=[];
+ const add=(ok,e,t)=>fix.push({ok,e,t});
+ add(er>=b,er>=b?'🔥':'📉',er>=b?`Engagement ${er.toFixed(1)}% beats ${b}% avg`:`Engagement ${er.toFixed(1)}% · target ${b}%+ → ask a question in every caption`);
+ add(m.pw>=4,m.pw>=4?'✅':'🗓️',m.pw>=4?`${m.pw.toFixed(1)} posts/week, keep it`:`Only ${m.pw.toFixed(1)} posts/week → post 4–5`);
+ if(m.rs!=null)add(m.rs>=.6,'🎬',m.rs>=.6?`${Math.round(m.rs*100)}% Reels, good`:`Only ${Math.round(m.rs*100)}% Reels → make 6 of 10 posts Reels`);
+ if(m.last!=null)add(m.last<=3,'⏱️',m.last<=3?'Posted recently':`Last post ${Math.round(m.last)} days ago → post today`);
+ if(m.bio!=null){add(m.link,'🔗',m.link?'Link in bio set':'No link in bio → add one');add(m.biz,'💼',m.biz?'Pro account on':'Switch to Professional account (free stats)');}
+ if(m.following!=null&&m.following>m.f*1.5)add(false,'⚖️',`Following ${fmt(m.following)} > followers → unfollow inactive`);
+ if(m.cv!=null&&m.cv>1)add(false,'📏','Posting is random → fix 1 time slot');
+ fix.sort((a,b)=>a.ok-b.ok);
+ return{er,b,score,parts,g,ga,fix};
+}
+
+// ---------- render ----------
+let liveTimer, liveStart, curUser;
+function count(el,to,dur=1200){const from=+el.dataset.v||0;el.dataset.v=to;const t0=performance.now();const s=t=>{const k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e).toLocaleString('en-IN');if(k<1)requestAnimationFrame(s)};requestAnimationFrame(s)}
+const bars=(el,parts)=>{el.innerHTML=parts.map(([l,v,mx])=>`<div class="bar">${l}<i><em data-w="${v/mx*100}"></em></i><span>${Math.round(v)}</span></div>`).join('');requestAnimationFrame(()=>setTimeout(()=>el.querySelectorAll('em').forEach(e=>e.style.width=e.dataset.w+'%'),60))};
+const ring=(el,s)=>el.style.strokeDashoffset=402-402*s/100;
+
+function render(p,m,nk,mode){
+ const a=analyze(m), nn=N[nk];
+ $('#empty').hidden=true;$('#manual').hidden=mode!=='manual';$('#report').hidden=false;
+ const av=$('#rAv');av.innerHTML=`<div>${(p.username||'?')[0].toUpperCase()}</div>`;
+ if(p.pic){const im=new Image();im.referrerPolicy='no-referrer';im.alt='';im.onload=()=>{av.innerHTML='';av.append(im)};im.src=p.pic}
+ $('#rName').innerHTML=(p.name||p.username||'Your page')+(p.verified?' <span style="color:#3ea6ff">✔</span>':'')+(mode==='demo'?'<span class="demo">DEMO</span>':'')+(mode==='manual'?'<span class="demo">MANUAL</span>':'');
+ $('#rUser').textContent=p.username?'@'+p.username+(p.category?' · '+p.category:''):'';
+ $('#rBio').textContent=p.bio||'';
+ $('#rLiveLab').innerHTML=mode==='live'?'<span class="dot"></span>Live followers':'Followers';
+ count($('#rLive'),m.f);$('#rDelta').textContent=mode==='live'?'Refreshes every 60s':'';
+ const k=[['👥',fmt(m.f),'Followers'],['❤️',a.er.toFixed(2)+'%','Engagement'],['🗓️',m.pw.toFixed(1),'Posts / week'],['👍',fmt(m.avgL),'Avg likes'],['💬',fmt(m.avgC),'Avg comments'],
+  m.rs!=null?['🎬',m.avgV?fmt(m.avgV):Math.round(m.rs*100)+'%',m.avgV?'Avg reel views':'Reels share']:['➡️',m.following!=null?fmt(m.following):'—','Following']];
+ $('#rKpis').innerHTML=k.map(([e,v,l])=>`<div class="kpi"><div class="e">${e}</div><b>${v}</b><small>${l}</small></div>`).join('');
+ count($('#rScore'),a.score);setTimeout(()=>ring($('#rRing'),a.score),80);bars($('#rBars'),a.parts);
+ const pos=v=>Math.min(v/(a.b*2.5)*100,97)+'%';
+ $('#bYou').style.left=pos(a.er);$('#bYou').dataset.l='You '+a.er.toFixed(1)+'%';
+ $('#bAvg').style.left=pos(a.b);$('#bAvg').dataset.l='Avg '+a.b+'%';
+ const ps=m.posts||[];
+ if(ps.length){
+  const mx=Math.max(...ps.map(x=>x.likes),1),tops=new Set(m.top.map(x=>x.code));
+  $('#rChart').innerHTML=ps.map(x=>`<a href="https://instagram.com/p/${x.code}" target="_blank" rel="noopener" class="${x.video?'v':''}${tops.has(x.code)?' top':''}" data-h="${Math.max(x.likes/mx*100,3)}" data-t="${fmt(x.likes)} ❤ · ${new Date(x.t*1e3).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}"></a>`).join('');
+  setTimeout(()=>$$('#rChart a').forEach(b=>b.style.height=b.dataset.h+'%'),80);
+  $('#rWhen').innerHTML='<span style="border:0;background:none;padding-left:0">⭐ Your best slots</span>'+m.top.map(x=>{const d=new Date(x.t*1e3);return`<span>${DAYS[d.getDay()]} ${d.toLocaleTimeString('en-IN',{hour:'numeric'})}</span>`}).join('');
+  $('#rChart').parentElement.querySelector('.legend').hidden=false;
+ }else{$('#rChart').innerHTML='<div style="color:var(--ink3);font-size:14px;align-self:center">No post data in manual mode</div>';$('#rChart').parentElement.querySelector('.legend').hidden=true;$('#rWhen').innerHTML='<span style="border:0;background:none;padding-left:0">⭐ Try</span>'+nn.w.map(w=>`<span>${w}</span>`).join('')}
+ $('#rTargets').innerHTML=[1,2,3].map(mo=>{const o=Math.round(m.f*(1+a.g)**mo),al=Math.round(m.f*(1+a.ga)**mo);return`<div class="tg"><div class="d">${mo*30} DAYS</div><b>${fmt(o)}</b><small>+${fmt(o-m.f)} on your own</small><div class="al" style="margin-top:8px">⭐ ${fmt(al)} with Alden</div></div>`}).join('');
+ $('#rFix').innerHTML=a.fix.map(x=>`<div class="fix ${x.ok?'ok':'bad'}"><span class="e">${x.e}</span>${x.t}</div>`).join('');
+ $('#rNicheK').textContent=nn.e+' '+nn.n+(niche==='auto'?' · auto-detected':'')+' plan';
+ $('#rPlan').innerHTML=`<div class="plan"><div class="e">🎬</div><h4>3 content pillars</h4><ul>${nn.p.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="plan"><div class="e">🪝</div><h4>Hooks to steal</h4><ul>${nn.h.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="plan"><div class="e">#️⃣</div><h4>Hashtags · tap to copy</h4><div class="tags" id="tagBox">${nn.t.map(x=>`<span>${x}</span>`).join('')}</div><h4 style="margin-top:16px">🕘 Post at</h4><div class="tags">${nn.w.map(x=>`<span style="background:rgba(255,194,61,.14);color:var(--au)">${x}</span>`).join('')}</div></div>`;
+ $('#tagBox').onclick=e=>{if(e.target.tagName!=='SPAN')return;navigator.clipboard?.writeText(nn.t.join(' '));e.target.textContent='Copied ✓'};
+ $('#lIg').value=p.username?'@'+p.username:'';$('#lNiche').value=nk;
+ if(mode!=='demo')saveForm('scan',{instagram:p.username||'manual',niche:nk,followers:m.f,score:a.score});
+ if(a.score>=70)confetti();
+ setTimeout(()=>{const t=mode==='manual'?$('#report'):$('#report-wrap');t.scrollIntoView({behavior:'smooth'})},150);
+ requestAnimationFrame(()=>$$('#report .reveal').forEach(r=>r.classList.add('in')));
+}
+
+function clean(s){s=String(s||'').trim();const m=s.match(/instagram\.com\/([A-Za-z0-9._]{1,30})/i);if(m)s=m[1];s=s.replace(/^@/,'').split(/[/?#]/)[0];return/^[A-Za-z0-9._]{1,30}$/.test(s)?s.toLowerCase():null}
+
+async function scan(e){
+ e?.preventDefault();
+ const u=clean($('#handle').value);
+ if(!u){$('#handle').focus();$('#handle').placeholder='Paste a link like instagram.com/name';return}
+ const go=$('#go');go.disabled=true;go.innerHTML='<span class="spin"></span>';
+ clearInterval(liveTimer);curUser=u;
+ try{
+  const r=await fetch('/api/ig?u='+u);const d=await r.json().catch(()=>({error:'blocked'}));
+  if(d.error==='not_found'||d.error==='bad_username'){toast('No public account @'+u);return}
+  if(d.error)throw 0;
+  if(d.private&&!d.posts.length)toast('Private account: only follower stats');
+  const nk=niche==='auto'?detectNiche(d):niche;
+  render(d,metrics(d),nk,'live');
+  liveStart=d.followers;
+  liveTimer=setInterval(async()=>{try{const x=await (await fetch('/api/ig?u='+curUser+'&t='+Date.now())).json();if(x.followers){count($('#rLive'),x.followers,900);const df=x.followers-liveStart;$('#rDelta').textContent=(df>=0?'+':'')+df+' since you opened'}}catch{}},60000);
+ }catch{
+  $('#empty').hidden=true;$('#report').hidden=true;$('#manual').hidden=false;$('#manual').dataset.u=u;
+  $('#manual').scrollIntoView({behavior:'smooth'});
+ }finally{go.disabled=false;go.textContent='Scan'}
+}
+$('#scanForm').onsubmit=scan;
+$('#manForm').onsubmit=e=>{e.preventDefault();
+ const m={f:Math.max(+$('#mF').value,1),pw:+$('#mP').value,avgL:+$('#mL').value,avgC:+$('#mC').value,avgV:0,rs:null,last:null,bio:null,following:null,cv:null,posts:[],top:[]};
+ const u=$('#manual').dataset.u||'';render({username:u,name:u?'@'+u:'Your page'},m,niche==='auto'?'business':niche,'manual')};
+
+// demo profile (made-up numbers)
+$('#demoBtn').onclick=()=>{
+ const now=Date.now()/1e3,posts=Array.from({length:12},(_,i)=>{const v=i%3!==1;return{t:now-(12-i)*2.3*86400-3600*(i%5),video:v,likes:Math.round(900+Math.sin(i*1.7)*400+(i===8?2600:0)+(v?500:0)),comments:40+i*3,views:v?Math.round(14000+i*900):0,code:'demo'+i,cap:'new song studio music'}});
+ const p={username:'alden.demo',name:'Alden Demo',bio:'Composer 🎵 New song every Friday',link:'',business:true,category:'Musician',followers:24800,following:610,posts};
+ if(niche==='auto'){niche='music';$$('#niches .chip').forEach(c=>c.classList.toggle('on',c.dataset.n==='music'))}
+ render(p,metrics(p),niche,'demo');
+};
+
+// ---------- unfollowers (Instagram data export, parsed in browser) ----------
+let U={};
+const names=j=>{const arr=Array.isArray(j)?j:(j.relationships_following||j.relationships_followers||Object.values(j).find(Array.isArray)||[]);
+ return arr.map(it=>{const s=it.string_list_data?.[0]||{};return it.title||s.value||(s.href||'').split('/').filter(Boolean).pop()}).filter(Boolean).map(x=>x.toLowerCase())};
+async function readFiles(files){
+ let fol=[],fing=[];
+ const take=(path,txt)=>{let j;try{j=JSON.parse(txt)}catch{return}const nm=path.split('/').pop();
+  if(/^followers(_\d+)?\.json$/.test(nm))fol.push(...names(j));else if(/^following\.json$/.test(nm))fing.push(...names(j))};
+ for(const f of files){
+  if(/\.zip$/i.test(f.name)){const z=await JSZip.loadAsync(f);for(const p of Object.keys(z.files))if(/followers(_\d+)?\.json$|following\.json$/.test(p))take(p,await z.files[p].async('string'))}
+  else take(f.name,await f.text());
+ }
+ if(!fol.length&&!fing.length){toast('No followers/following files found. Pick JSON format.');return}
+ const A=new Set(fol),B=new Set(fing);
+ U={nb:[...B].filter(x=>!A.has(x)),fans:[...A].filter(x=>!B.has(x)),mutual:[...A].filter(x=>B.has(x))};
+ $('#unfK').innerHTML=[['👥',A.size,'Followers'],['➡️',B.size,'Following'],['💔',U.nb.length,"Don't follow back"],['🫶',U.fans.length,'Fans']].map(([e,v,l])=>`<div class="kpi"><div class="e">${e}</div><b>${v.toLocaleString('en-IN')}</b><small>${l}</small></div>`).join('');
+ $('#unfOut').hidden=false;showList();
+}
+let tab='nb';
+function showList(){const q=$('#unfQ').value.toLowerCase(),l=(U[tab]||[]).filter(x=>x.includes(q));
+ $('#unfList').innerHTML=l.slice(0,1000).map(x=>`<a href="https://instagram.com/${encodeURIComponent(x)}" target="_blank" rel="noopener">@${x.replace(/[<>&"]/g,'')}</a>`).join('')||'<div style="color:var(--ink3)">Nobody here 🎉</div>'}
+$('.tabs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;tab=b.dataset.t;$$('.tabs .chip').forEach(c=>c.classList.toggle('on',c===b));showList()};
+$('#unfQ').oninput=showList;
+$('#csv').onclick=()=>{const b=new Blob(['username\n'+(U[tab]||[]).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=tab+'.csv';a.click()};
+$('#file').onchange=e=>readFiles([...e.target.files]);
+const dr=$('#drop');['dragover','dragenter'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,e=>{e.preventDefault();dr.classList.remove('over')}));
+dr.addEventListener('drop',e=>readFiles([...e.dataTransfer.files]));
+
+// ---------- calculator ----------
+const fScale=v=>Math.round(10**(2+v/100*4)); // 100 → 1M
+function calc(){
+ const f=fScale(+$('#cF').value),pw=+$('#cP').value,er=+$('#cE').value/10;
+ $$('#calc input[type=range]').forEach(r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%'));
+ $('#cFv').textContent=fmt(f);$('#cPv').textContent=pw;$('#cEv').textContent=er.toFixed(1)+'%';
+ const {g,ga}=growth(er,f,pw),o=f*(1+g)**3,al=f*(1+ga)**3;
+ $('#cA').textContent=fmt(o);$('#cAd').textContent='+'+fmt(o-f)+' followers';
+ $('#cB').textContent=fmt(al);$('#cBd').textContent='+'+fmt(al-f)+' followers';
+}
+$$('#calc input').forEach(r=>r.oninput=calc);calc();
+
+// ---------- Netlify Forms ----------
+function saveForm(name,data){return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':name,...data}).toString()}).then(r=>r.ok).catch(()=>false)}
+$('#lead').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));await saveForm('lead',d);e.target.hidden=true;$('#leadOk').hidden=false;confetti()};
+
+// ---------- hero demo, ticker, fx ----------
+setTimeout(()=>{count($('#hScore'),78,1600);ring($('#hRing'),78);bars($('#hBars'),[['Engagement',29,35],['Frequency',20,25],['Reels',13,15],['Profile',8,10],['Active',8,15]])},500);
+const T=['<b>@cafe.bandra</b> score 64 → plan ready','<b>Fitness</b> pages post 5×/week','<b>Reels</b> get 2× the reach of photos','<b>@lyrics.daily</b> best slot Sun 9 PM','<b>Music</b> avg engagement 3.1%','<b>Tip</b> ask a question in every caption'];
+$('#tick').innerHTML=[...T,...T].map(x=>`<span>${x}</span>`).join('');
+function toast(t){const d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;border:1px solid var(--g);padding:12px 18px;border-radius:14px;z-index:99;box-shadow:0 0 24px rgba(255,46,147,.5);max-width:90vw';document.body.append(d);setTimeout(()=>d.remove(),3200)}
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<70;i++){const c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ff2e93','#a64bff','#ffc23d','#fff'][i%4];c.style.animationDuration=1.6+Math.random()*1.6+'s';document.body.append(c);setTimeout(()=>c.remove(),3400)}}
+document.addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement('span');s.className='rip';s.style.cssText=`width:${r.width}px;height:${r.width}px;left:${e.clientX-r.left-r.width/2}px;top:${e.clientY-r.top-r.width/2}px`;b.append(s);setTimeout(()=>s.remove(),600)});
+$$('[data-focus]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('#handle').focus(),400)));
+if(matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{$('#spot').style.left=e.clientX+'px';$('#spot').style.top=e.clientY+'px'});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.reveal').forEach(r=>io.observe(r));
+const secs=['top','report-wrap','unf','calc','alden'];
+addEventListener('scroll',()=>{let cur='top';secs.forEach(id=>{if($('#'+id).getBoundingClientRect().top<innerHeight*.4)cur=id});$$('#tabbar a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+</script>
+</body>
+</html>
