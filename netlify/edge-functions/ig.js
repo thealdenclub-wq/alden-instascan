@@ -76,8 +76,8 @@ async function viaApi(host, u) {
   const r = await fetch(`https://${host}/api/v1/users/web_profile_info/?username=${u}`, { headers: H });
   if (r.status === 404) return { notFound: true };
   if (!r.ok) throw new Error(host + " " + r.status);
-  const d = await r.json();
-  if (!d?.data?.user) return { notFound: true };
+  const d = await r.json().catch(() => null);
+  if (!d?.data?.user) throw new Error(host + " empty " + r.status); // login wall / blocked, not a real 404
   return shape(d.data.user);
 }
 
