@@ -74,7 +74,6 @@ const H = { "x-ig-app-id": "936619743392459", "user-agent": UA_APP, accept: "app
 
 async function viaApi(host, u) {
   const r = await fetch(`https://${host}/api/v1/users/web_profile_info/?username=${u}`, { headers: H });
-  if (r.status === 404) return { notFound: true };
   if (!r.ok) throw new Error(host + " " + r.status);
   const d = await r.json().catch(() => null);
   if (!d?.data?.user) throw new Error(host + " empty " + r.status); // login wall / blocked, not a real 404
@@ -83,7 +82,6 @@ async function viaApi(host, u) {
 
 async function viaMeta(u) {
   const r = await fetch(`https://www.instagram.com/${u}/`, { headers: { "user-agent": "facebookexternalhit/1.1", accept: "text/html" } });
-  if (r.status === 404) return { notFound: true };
   if (!r.ok) throw new Error("meta " + r.status);
   const p = fromMeta(await r.text(), u);
   if (!p) throw new Error("meta parse");
@@ -109,13 +107,14 @@ export default async (req) => {
   for (const src of [() => viaApi("i.instagram.com", u), () => viaApi("www.instagram.com", u), () => viaMeta(u)]) {
     try {
       const p = await src();
-      if (p.notFound) return json({ error: "not_found" }, 404);
-      return json(url.searchParams.has("debug") ? { ...p, tried } : p);
+      return json(url.searchParams.has("debug") ? { ...p, tried, v: 3 } : p);
     } catch (e) {
       tried.push(String(e.message || e));
     }
   }
-  return json({ error: "blocked", tried }, 502);
+  // Instagram 404s blocked servers too, so only call it "not found" when every source says 404
+  const nf = tried.every((t) => / 404$/.test(t));
+  return json({ error: nf ? "not_found" : "blocked", tried, v: 3 }, nf ? 404 : 502);
 };
 
 export const config = { path: "/api/ig", cache: "manual" };
